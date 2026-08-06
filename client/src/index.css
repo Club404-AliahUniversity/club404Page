@@ -259,19 +259,27 @@
   min-height: 320px;
 }
 
+@media (max-width: 767px) {
+  .playground-editor-pane {
+    height: 45vh;
+    min-height: unset;
+  }
+}
+
 .playground-code-wrapper {
   @apply relative flex-1 overflow-hidden;
 }
 
 .playground-line-numbers {
-  @apply absolute left-0 top-0 bottom-0 w-10 bg-concrete-dark text-muted-foreground/40 font-mono text-xs text-right pr-2 pt-3 select-none overflow-hidden;
+  @apply absolute left-0 top-0 bottom-0 w-10 bg-concrete-dark text-muted-foreground/40 font-mono text-xs text-right pr-2 pt-3 select-none overflow-hidden z-10;
   line-height: 1.6;
 }
 
 .playground-textarea {
-  @apply w-full h-full resize-none bg-card text-foreground font-mono text-sm p-3 pl-12 outline-none border-none;
+  @apply absolute inset-0 resize-none bg-card text-foreground font-mono text-sm p-3 pl-12 outline-none border-none;
   line-height: 1.6;
   tab-size: 2;
+  overflow-y: auto;
 }
 
 .playground-textarea::placeholder {
@@ -281,6 +289,13 @@
 .playground-preview-pane {
   @apply flex-col flex-1 bg-white;
   min-height: 320px;
+}
+
+@media (max-width: 767px) {
+  .playground-preview-pane {
+    height: 45vh;
+    min-height: unset;
+  }
 }
 
 .playground-preview-header {
@@ -348,4 +363,15 @@
 .easter-egg-retro {
   font-family: var(--font-mono);
   text-shadow: 0 0 5px currentColor;
+}
+
+/* ── Scrollbar Hide ─────────────────────────────────────── */
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
