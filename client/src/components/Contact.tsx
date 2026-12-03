@@ -1,7 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { HashLink } from "react-router-hash-link";
+import { Mail } from "lucide-react";
 import { LINKS } from "@/lib/config";
+import ContactForm from "@/components/ContactForm";
 
 export default function Contact () {
 
@@ -97,6 +99,27 @@ export default function Contact () {
               </div>
              <div className="mt-4 h-1 w-full bg-cyber-blue transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
             </motion.div>
+          </motion.div>
+
+          <motion.div
+            className="card-brutal text-left mb-12"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.35 }}
+            viewport={{ once: true }}
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+              <div className="flex items-center gap-2">
+                <Mail className="w-5 h-5 text-electric" />
+                <h3 className="font-display font-bold text-2xl text-foreground">
+                  Send Us <span className="text-electric">Mail</span>
+                </h3>
+              </div>
+              <span className="font-mono text-xs text-neon-green">
+                $ club404.mail.send()
+              </span>
+            </div>
+            <ContactForm />
           </motion.div>
           
           <div className="divider-brutal mb-8"></div>
