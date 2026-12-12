@@ -7,21 +7,23 @@ import { LINKS } from "@/lib/config";
 import LoginButton from "./LoginButton";
 import LogoutButton from "./LogoutButton";
 import UserAvatar from "./UserAvatar";
-import { Menu, X, Shield } from "lucide-react";
+import ContactMailDialog from "./ContactMailDialog";
+import { Menu, X, Shield, Mail } from "lucide-react";
 
 export default function Header () {
 
   const { isAuthenticated, profile, isRoleOrAbove } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
+  const [mailOpen, setMailOpen] = useState(false);
 
   const navLinks = [
-    { to: "#about", label: "About" },
-    { to: "#services", label: "Services" },
-    { to: "#events", label: "Events" },
-    { to: "#playground", label: "Playground" },
-    { to: "#halloffame", label: "Hall of Fame" },
-    { to: "#contact", label: "Contact" },
+    { to: "/#about", label: "About" },
+    { to: "/#services", label: "Services" },
+    { to: "/#events", label: "Events" },
+    { to: "/#playground", label: "Playground" },
+    { to: "/#halloffame", label: "Hall of Fame" },
+    { to: "/#contact", label: "Contact" },
   ];
 
   return (
@@ -39,7 +41,7 @@ export default function Header () {
             animate={{ x: 0, opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-          <HashLink smooth to="#hero" className="flex items-center space-x-3">
+          <HashLink smooth to="/#hero" className="flex items-center space-x-3">
              <motion.img 
               src="https://res.cloudinary.com/dxkje9whm/image/upload/v1758892567/Club-404-logo_gfnhkb.jpg" 
               alt="Club 404 AU Logo" 
@@ -55,15 +57,15 @@ export default function Header () {
           </motion.div>
           
            <motion.nav 
-            className="hidden md:flex items-center space-x-8"
+            className="hidden md:flex items-center space-x-4 lg:space-x-7"
             initial={{ y: -20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
             {navLinks.map((link) => (
-              <HashLink key={link.to} smooth to={link.to} className="font-mono font-bold uppercase tracking-wider hover:text-primary transition-colors">
+              <HashLink key={link.to} smooth to={link.to} className="font-mono text-xs lg:text-sm font-bold uppercase tracking-wider whitespace-nowrap hover:text-primary transition-colors">
                 <motion.span 
-                  className="font-mono font-bold uppercase tracking-wider hover:text-primary transition-colors"
+                  className="font-mono text-xs lg:text-sm font-bold uppercase tracking-wider whitespace-nowrap hover:text-primary transition-colors"
                   whileHover={{ scale: 1.1, y: -2 }}
                   transition={{ type: "spring", stiffness: 400 }}
                 >
@@ -72,9 +74,9 @@ export default function Header () {
               </HashLink>
             ))}
             {isAuthenticated && isRoleOrAbove("moderator") && (
-              <HashLink smooth to="#admin" className="font-mono font-bold uppercase tracking-wider hover:text-primary transition-colors">
+              <HashLink smooth to="/#admin" className="font-mono text-xs lg:text-sm font-bold uppercase tracking-wider whitespace-nowrap hover:text-primary transition-colors">
                 <motion.span 
-                  className="font-mono font-bold uppercase tracking-wider text-electric hover:text-primary transition-colors flex items-center gap-1"
+                  className="font-mono text-xs lg:text-sm font-bold uppercase tracking-wider whitespace-nowrap text-electric hover:text-primary transition-colors flex items-center gap-1"
                   whileHover={{ scale: 1.1, y: -2 }}
                   transition={{ type: "spring", stiffness: 400 }}
                 >
@@ -130,6 +132,16 @@ export default function Header () {
                 </div>
               </div>
             )}
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setMailOpen(true)}
+              className="hidden md:inline-flex items-center gap-1.5 font-mono font-bold uppercase tracking-wider border-2 border-foreground text-foreground hover:border-electric hover:text-electric hover:bg-transparent px-3 py-2"
+              aria-label="Send mail or feedback to Club 404 AU"
+            >
+              <Mail className="w-4 h-4" />
+              <span>Mail</span>
+            </Button>
             <a href={LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="hidden md:block">
               <Button className="btn-brutal">
                 Join Now
@@ -168,7 +180,7 @@ export default function Header () {
                 {isAuthenticated && isRoleOrAbove("moderator") && (
                   <HashLink
                     smooth
-                    to="#admin"
+                    to="/#admin"
                     className="font-mono font-bold uppercase tracking-wider text-electric hover:text-primary transition-colors flex items-center gap-1"
                     onClick={() => setMobileOpen(false)}
                   >
@@ -176,6 +188,17 @@ export default function Header () {
                     Admin
                   </HashLink>
                 )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setMailOpen(true);
+                  }}
+                  className="font-mono font-bold uppercase tracking-wider text-electric hover:text-primary transition-colors flex items-center gap-2 text-left"
+                >
+                  <Mail className="w-4 h-4" />
+                  Send Mail / Feedback
+                </button>
                 <div className="border-t border-foreground/20 pt-3 mt-3">
                   {isAuthenticated && profile ? (
                     <div className="flex flex-col space-y-3">
@@ -203,6 +226,7 @@ export default function Header () {
           )}
         </AnimatePresence>
       </div>
+      <ContactMailDialog open={mailOpen} onOpenChange={setMailOpen} />
     </motion.header>
   );
 };

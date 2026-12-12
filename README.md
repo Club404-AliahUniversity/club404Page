@@ -40,6 +40,7 @@ The official website of **Club 404**, the coding club of Aliah University, New T
 - **Mini-Games** — Browser-based games (Tetris, Snake, 2048, Memory)
 - **Meme Generator** — Create and customize memes with templates and custom images
 - **Events Dashboard** — Browse, create, and manage club events
+- **Contact & Feedback Mail** — Send messages and feedback directly to the club inbox via the Contact section or navbar Mail modal (Formspree)
 - **Hall of Fame** — Showcase top projects, achievements, and leaderboard
 - **Role-Based Auth** — Supabase authentication with super_admin, admin, moderator, member roles
 - **Admin Panel** — Manage events, challenges, and access requests
@@ -96,6 +97,7 @@ cp .env.example .env
 | `VITE_HOF_PROJECTS_BIN_ID` | Hall of Fame projects bin ID | No |
 | `VITE_HOF_ACHIEVEMENTS_BIN_ID` | Hall of Fame achievements bin ID | No |
 | `VITE_HOF_LEADERBOARD_BIN_ID` | Hall of Fame leaderboard bin ID | No |
+| `VITE_FORMSPREE_ENDPOINT` | Formspree form endpoint URL for contact/feedback mail | No |
 
 ### Development
 
@@ -131,6 +133,8 @@ club404Page/
 │   │   │   ├── About.tsx
 │   │   │   ├── CodeGolf*.tsx        # Daily code golf feature
 │   │   │   ├── Contact.tsx
+│   │   │   ├── ContactForm.tsx      # Shared Formspree contact/feedback form
+│   │   │   ├── ContactMailDialog.tsx # Navbar quick mail modal
 │   │   │   ├── Events.tsx           # Events dashboard
 │   │   │   ├── HallOfFame.tsx       # Hall of fame showcase
 │   │   │   ├── Header.tsx           # Navigation
@@ -153,6 +157,7 @@ club404Page/
 │   │   │   ├── auth.ts              # Auth helper functions
 │   │   │   ├── code-golf.ts         # Code golf types and logic
 │   │   │   ├── config.ts            # Shared external links
+│   │   │   ├── contact.ts           # Formspree mail validation & client
 │   │   │   ├── env.ts               # Centralized env config
 │   │   │   ├── events.ts            # Event types and logic
 │   │   │   ├── hall-of-fame.ts      # Hall of Fame API client
@@ -195,6 +200,11 @@ club404Page/
 1. Run `supabase-schema.sql` in the Supabase SQL Editor
 2. Enable GitHub and Google OAuth providers
 3. Set Site URL and Redirect URLs in Authentication settings
+
+### Formspree (Contact & Feedback Mail)
+
+1. Create a form at [Formspree](https://formspree.io) linked to the club email address
+2. Set `VITE_FORMSPREE_ENDPOINT` in `client/.env` (and in Vercel Environment Variables if deployed) to your form URL (e.g., `https://formspree.io/f/your-form-id`)
 
 ### Piston (Code Execution)
 
